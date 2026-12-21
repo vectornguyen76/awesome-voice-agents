@@ -898,6 +898,7 @@ Hosted STT and TTS commonly plugged into the frameworks above. The list is not e
 | :--- | :--- | :--- | :--- |
 | [ElevenLabs](https://elevenlabs.io/) | – | Commercial | Expressive TTS and voice cloning, plus a conversational agents platform. |
 | [Cartesia](https://www.cartesia.ai/) | – | Commercial | Low-latency streaming TTS (Sonic) and STT, built for agents. |
+| [Fish Audio via Ace Data Cloud](https://docs.acedata.cloud/en/guides/fish/fish_tts) | – | Commercial | Hosted synthesis for longer scripted replies, with a callback and original-task lookup for asynchronous completion. |
 
 ### Voice agent platforms
 
