@@ -943,6 +943,7 @@ Hosted STT and TTS commonly plugged into the frameworks above. The list is not e
 | [Inworld](https://docs.inworld.ai/introduction) | – | Commercial | Realtime TTS with voice cloning, plus STT and a realtime speech-to-speech API. |
 | [Rime](https://docs.rime.ai/) | – | Commercial | TTS built for voice agents, plus STT. |
 | [Cartesia](https://www.cartesia.ai/) | – | Commercial | Low-latency streaming TTS (Sonic) and STT, built for agents. |
+| [Fish Audio via Ace Data Cloud](https://docs.acedata.cloud/en/guides/fish/fish_tts) | – | Commercial | Hosted synthesis for longer scripted replies, with a callback and original-task lookup for asynchronous completion. |
 
 ### Voice agent platforms
 
