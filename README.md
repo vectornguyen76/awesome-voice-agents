@@ -949,6 +949,7 @@ Hosted STT and TTS commonly plugged into the frameworks above. The list is not e
 | [Rime](https://docs.rime.ai/) | – | Commercial | TTS built for voice agents, plus STT. |
 | [Cartesia](https://www.cartesia.ai/) | – | Commercial | Low-latency streaming TTS (Sonic) and STT, built for agents. |
 | [60db](https://60db.ai/) | – | Commercial | Streaming TTS and realtime STT on one API, with phone numbers for phone agents. |
+| [Magic Hour](https://magichour.ai/products/ai-voice-generator) | – | Commercial | Hosted text-to-speech platform with a REST [API](https://docs.magichour.ai/api-reference/audio-projects/ai-voice-generator) and official SDKs for integrating generated voice audio into applications and agents. |
 
 ### Voice agent platforms
 
