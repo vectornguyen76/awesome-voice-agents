@@ -239,6 +239,7 @@ Open-source code for building the agent itself: the loop that moves audio throug
 | [flowcat](https://github.com/AreevAI/flowcat) | ![GitHub stars](https://badgen.net/github/stars/AreevAI/flowcat) | Apache-2.0 | Native Rust runtime for realtime voice agents, shipped as a single self-hosted binary with in-process SIP/RTP; Pipecat-compatible pipeline. |
 | [SLNG Unmute](https://github.com/slng-ai/unmute) | ![GitHub stars](https://badgen.net/github/stars/slng-ai/unmute) | MIT | Describe a voice agent once in YAML and compile it to Pipecat or LiveKit code you own. |
 | [LLMRTC](https://github.com/llmrtc/llmrtc) | ![GitHub stars](https://badgen.net/github/stars/llmrtc/llmrtc) | Apache-2.0 | TypeScript SDK for realtime voice and vision agents over WebRTC, with server-side VAD and barge-in. |
+| [jargo](https://github.com/gojargo/jargo) | ![GitHub stars](https://badgen.net/github/stars/gojargo/jargo) | BSD-2-Clause | Port of Pipecat to Go for running many sessions from one binary. Streaming STT → LLM → TTS or speech-to-speech, over WebRTC, LiveKit or phone providers such as Twilio and Telnyx. |
 
 ### Self-hosted platforms
 
@@ -297,6 +298,7 @@ How audio gets to the agent: WebRTC for browsers and apps, SIP for the phone net
 | [VoiceBlender](https://github.com/VoiceBlender/voiceblender) | ![GitHub stars](https://badgen.net/github/stars/VoiceBlender/voiceblender) | MIT | SIP and WebRTC call control with mixing, recording and pluggable AI agents behind a REST API. |
 | [sipgate SIP Stream Bridge](https://github.com/sipgate/sipgate-sip-stream-bridge) | ![GitHub stars](https://badgen.net/github/stars/sipgate/sipgate-sip-stream-bridge) | MIT | Speaks the Twilio Media Streams WebSocket protocol on plain SIP, so Twilio-targeted agents run on any SIP trunk. |
 | [Twilio Media Streams](https://www.twilio.com/docs/voice/media-streams) | – | Commercial | Streams raw call audio over WebSocket; the most common way to put an agent on a phone number. |
+| [RustPBX](https://github.com/restsend/rustpbx) | ![GitHub stars](https://badgen.net/github/stars/restsend/rustpbx) | MIT | SIP and WebRTC PBX in Rust. An AI agent joins the call over WebSocket and can listen, speak, interrupt and transfer. The community edition is free; the call-centre and wholesale editions need a paid licence. |
 
 <div align="right"><a href="#contents">↑ Back to contents</a></div>
 
@@ -360,6 +362,7 @@ Deciding when the user has finished speaking. A fixed silence timeout either cut
 | [Fish Audio Realtime1-Mini ATD](https://huggingface.co/fishaudio/realtime1-mini-atd) | Hugging Face | Other | Audio turn detector that decides every 320 ms whether the user ended a turn, interrupted, or only said "uh-huh", given whether the agent is speaking. 4.9B parameters, about 9.3 GiB of GPU memory; 10 languages, not Vietnamese. Fish Audio Community License: commercial use is free only below USD 500,000 annual revenue, and offering it to others as an inference API is not licensed. |
 | [LiveKit docs: turn detection](https://docs.livekit.io/agents/logic/turns/turn-detector/) | – | – | How VAD, STT endpointing and turn detection combine, with tuning advice. Covers the audio turn detector built into LiveKit Agents: `v1` is hosted by LiveKit, `v1-mini` runs free on your own CPU. 14 languages, not Vietnamese. |
 | [SAVA](https://github.com/inworld-ai/sava) | ![GitHub stars](https://badgen.net/github/stars/inworld-ai/sava) | Apache-2.0 | One streaming model from Inworld for both VAD and end of turn: 25.5M parameters, two probabilities every 40 ms, about 10× real time on an Apple M3 Max CPU. The speech probability arrives 120 ms late, and interruptions and backchannels are left to your app. In Inworld's own benchmarks it beats Silero VAD on most sets but is mixed against Smart Turn; they give no Vietnamese result. |
+| [Pipecat backchannel detector](https://huggingface.co/pipecat-ai/backchannel-detector) | Hugging Face | BSD-2-Clause | Tells a real interruption from a "mm-hmm" while the bot is talking, so the bot knows when to stop. 734k parameters, about 0.3 ms of CPU per 40 ms chunk. English only, trained on conversations between people. Weights only: the code repository its card links to is not public. |
 
 <div align="right"><a href="#contents">↑ Back to contents</a></div>
 
@@ -385,6 +388,7 @@ Telling who is speaking. Agents use it to greet a known user, answer only the de
 | [VoiceprintRecognition-Pytorch](https://github.com/yeyupiaoling/VoiceprintRecognition-Pytorch) | ![GitHub stars](https://badgen.net/github/stars/yeyupiaoling/VoiceprintRecognition-Pytorch) | Apache-2.0 | Train and run ECAPA-TDNN, CAM++, ERes2Net and other voiceprint models, with enrollment and recognition scripts (docs in Chinese). |
 | [Resemblyzer](https://github.com/resemble-ai/Resemblyzer) | ![GitHub stars](https://badgen.net/github/stars/resemble-ai/Resemblyzer) | Apache-2.0 | Simple voice comparison with d-vectors. No longer developed; useful for quick experiments. |
 | [Picovoice Eagle](https://github.com/Picovoice/eagle) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/eagle) | Commercial, free tier | Commercial on-device speaker recognition engine, free for personal use. |
+| [CAM++ Vietnamese](https://github.com/hoannh2004/campplus-vi-spk) | ![GitHub stars](https://badgen.net/github/stars/hoannh2004/campplus-vi-spk) | Apache-2.0 | CAM++ speaker embeddings fine-tuned on 450 Vietnamese speakers: a 28 MB model with an ONNX build that runs on a CPU. In the author's tests it makes fewer errors than the original Chinese checkpoint, but the gain is small on noisy real-world audio. The training data is private. |
 
 ### Speaker diarization
 
@@ -435,7 +439,7 @@ For agents, streaming matters as much as accuracy: partial results while the use
 
 ### Choosing an open STT model
 
-Checked against each project's README, model card and licence on 2026-12-17 (tinyasr on 2026-12-22). "Not stated" means the project does not say; speeds are the project's own, and the hardware is named only where the cell gives it. Accuracy is left out on purpose: each project scores itself on different test sets, so compare on your own audio or with the [leaderboards](#comparing-providers) and, for Vietnamese, [vi-asr-bench](#vietnamese-datasets-and-benchmarks).
+Checked against each project's README, model card and licence on 2026-12-17 (tinyasr on 2026-12-22; Qwen3-ASR-Enhanced and Fun-ASR on 2026-12-28). "Not stated" means the project does not say; speeds are the project's own, and the hardware is named only where the cell gives it. Accuracy is left out on purpose: each project scores itself on different test sets, so compare on your own audio or with the [leaderboards](#comparing-providers) and, for Vietnamese, [vi-asr-bench](#vietnamese-datasets-and-benchmarks).
 
 **Streaming** says how the text arrives. *Native* means the model is built to hear audio as it comes, in small chunks or with a fixed delay, and gives partial text while the user is still talking. *Chunked* means an offline model run again on overlapping windows: it works, but costs more compute and its partial text can change. *Sentence by sentence* means it waits for VAD to close each sentence. *Offline* means it needs the whole recording.
 
@@ -456,6 +460,8 @@ Checked against each project's README, model card and licence on 2026-12-17 (tin
 | [VietASR](https://github.com/dangvansam/viet-asr) | 86M | Sentence by sentence after VAD, with partial text for the sentence in progress | Yes: 28× real time on one EPYC core, 6.7× with partials | Yes, Vietnamese only | Capitals, punctuation, written numbers, word timestamps | Yes (Apache-2.0) |
 | [tinyasr](https://github.com/dkaraush/tinyasr) | 30–38 MiB per language group | Live partial text for the sentence in progress, then a second pass over the finished recording; chunk size not stated | Yes: about 48× real time on a recent Android phone, in second-pass mode | Yes (one of 75) | Punctuation, capitals, word timestamps; Silero VAD and end-of-turn detection built in | GPL-3.0, models included: an app you distribute with them must release its source |
 | [Qwen3-ASR](https://github.com/QwenLM/Qwen3-ASR) | 0.6B, 1.7B | Chunked: every 2 s it re-decodes all audio so far; vLLM backend only | No: GPU | Yes (one of 30 languages and 22 Chinese dialects) | Timestamps only through a separate aligner that does not cover Vietnamese, and none while streaming | Yes (Apache-2.0) |
+| [Qwen3-ASR-Enhanced](https://huggingface.co/hynt/Qwen3-ASR-Enhanced-0.6B) | 0.6B | Not stated | Not stated; the example uses vLLM | Yes: fine-tuned mainly for it, and keeps the 29 other languages | Not stated | Yes (Apache-2.0) |
+| [Fun-ASR MLT-Nano](https://huggingface.co/FunAudioLLM/Fun-ASR-MLT-Nano-2512) | 800M | Chunked: every 720 ms it re-decodes all audio so far, through vLLM; documented for the Nano model, not for this one | Runs on a CPU, speed not stated | Yes (one of 31) | Written numbers as an option; no word timestamps | Yes (Apache-2.0) |
 | [Parakeet TDT 0.6B v3](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3) | 0.6B | Chunked: buffered windows (2 s in the example) | Not stated; built for NVIDIA GPUs | No (25 European languages) | Punctuation, capitals, word timestamps | Yes, with attribution (CC-BY-4.0) |
 | Cohere Transcribe [2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) | 2B, 450M | Offline; vLLM can stream VAD segments | No claim; community GGUF builds run on CPU | Yes (one of 14) | Optional word timestamps | Yes (Apache-2.0) |
 | [Parakeet CTC 0.6B Vietnamese](https://huggingface.co/nvidia/parakeet-ctc-0.6b-Vietnamese) | 0.6B | Not stated | Not stated; built for NVIDIA GPUs | Yes, with English mixed in | Timestamps; trained on text with punctuation and capitals | Yes (NVIDIA Open Model License) |
@@ -469,7 +475,7 @@ For a Vietnamese agent, three models stream natively, list Vietnamese and can go
 
 - **Non-commercial:** VietNote, Eliana, VieGem, Gipformer and hynt's Zipformer 30M. ViStreamASR states no licence for its weights.
 - **Copyleft:** tinyasr is small enough for a phone or a browser, but its GPL-3.0 licence covers the models too.
-- **Not streaming in the strict sense:** VietASR and Qwen3-ASR allow commercial use, but VietASR commits text only when a sentence ends and Qwen3-ASR re-decodes everything it has heard so far.
+- **Not streaming in the strict sense:** VietASR, Qwen3-ASR and Fun-ASR allow commercial use, but VietASR commits text only when a sentence ends, and the other two re-decode everything they have heard so far.
 - **Extra work:** ChunkFormer's RNN-T weights allow commercial use, but native streaming needs its ONNX export.
 
 Accuracy differs widely between these, so measure on your own calls.
@@ -492,6 +498,7 @@ Accuracy differs widely between these, so measure on your own calls.
 | [Vosk](https://github.com/alphacep/vosk-api) | ![GitHub stars](https://badgen.net/github/stars/alphacep/vosk-api) | Apache-2.0 | Offline ASR for 20+ languages, including Vietnamese, on Raspberry Pi, Android and iOS, with a streaming API. Small models, modest accuracy. |
 | [Voxtral](https://mistral.ai/news/voxtral/) | – | Apache-2.0 | Mistral's open-weight audio LLMs for transcription and spoken Q&A. Voxtral Mini 4B Realtime streams with a delay you choose (480 ms recommended) on one 16 GB GPU. |
 | [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) | Hugging Face | OpenMDW-1.1 | Multilingual streaming ASR with cache-aware chunks from 80 ms to 1.12 s and built-in punctuation and capitals; Vietnamese is one of its 40 locales. Built for NVIDIA GPUs; cleared for commercial use. |
+| [Fun-ASR](https://github.com/QwenAudio/Fun-ASR) | ![GitHub stars](https://badgen.net/github/stars/QwenAudio/Fun-ASR) | Apache-2.0 | 800M ASR models from the Qwen audio team that run on a CPU or GPU. Nano covers Chinese, English and Japanese; MLT-Nano covers 31 languages, including Vietnamese, but has no published scores of its own. |
 
 ### Streaming servers
 
@@ -524,7 +531,7 @@ For agents, look at time to first audio, streaming input (start speaking before 
 
 ### Choosing an open TTS model
 
-Checked against each project's README, model card and licence on 2026-12-17 (ZONOS3-Mini and ZeroTTS on 2026-12-22; Phonon, NeuTTS Mini 1 and the NeuTTS licences on 2026-12-24). "Not stated" means the project does not say, not that the model cannot do it; first-audio times are the project's own, and the hardware is named only where the cell gives it. "Not listed" means the card does not name Vietnamese, and a listed language can still be weak: listen before you choose.
+Checked against each project's README, model card and licence on 2026-12-17 (ZONOS3-Mini on 2026-12-22; ZeroTTS and Pokka on 2026-12-28; Phonon, NeuTTS Mini 1 and the NeuTTS licences on 2026-12-24). "Not stated" means the project does not say, not that the model cannot do it; first-audio times are the project's own, and the hardware is named only where the cell gives it. "Not listed" means the card does not name Vietnamese, and a listed language can still be weak: listen before you choose.
 
 **Streaming** says how soon audio can start. *Text in* means the model takes the LLM's tokens as they arrive and can start speaking before the sentence is finished. *Audio out* means it plays the first chunk while it generates the rest, but needs the text first. *Sentence by sentence* means it waits for each sentence.
 
@@ -536,7 +543,8 @@ Checked against each project's README, model card and licence on 2026-12-17 (ZON
 | [Orpheus TTS](https://github.com/canopyai/Orpheus-TTS) | 3B (Llama 3.2) | Audio out, about 200 ms; text in mentioned but not documented | Through orpheus-cpp; no speed stated | Claimed, but only by prompting the pretrained model, which was not trained for it; the tuned model has 8 preset voices | Not listed (English; 7 more as research releases) | Apache-2.0 on the cards; built on Llama 3.2 3B, which the README does not discuss |
 | [VieNeu-TTS v3 Turbo](https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo) | About 130M | Audio out; first audio in 115 ms on an RTX 3060, and on CPU about 300 ms (fp32, the default) or 140 ms (int8, needs a CPU with VNNI) | Yes: about 2× real time on a 12th-gen Core i5 | Yes, from 3–8 s | Yes (Vietnamese and English) | Yes (Apache-2.0); v4 is API-only |
 | [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini) | 100M active | Audio out, on the GPU server and on the C++ server that also runs on CPU; first-audio time not stated | Runs on CPU through C++/ggml, speed not stated; the project's "real time on phones and laptops" does not say whether that is on the CPU or the GPU | Yes, from a reference clip | Yes (one of 43) | Yes (Apache-2.0; code MIT) |
-| [ZeroTTS](https://github.com/zeroweight-ai/ZeroTTS) | 202M | Audio out; first audio in about 70 ms on 8 CPU threads | Yes: about 2× real time | Not in the open release: 8 preset voices, and others can only be made on the maker's platform | Yes, Vietnamese only | Yes (MIT) |
+| [ZeroTTS](https://github.com/zeroweight-ai/ZeroTTS) | 202M | Audio out; first audio in about 70 ms on 8 CPU threads | Yes: about 2× real time | Yes, from 3–30 s; the 8 preset voices are for evaluation and demos | Yes, Vietnamese only | Yes (MIT) |
+| [Pokka](https://github.com/bgub/pokka) | 421M | Audio out; first audio in 35.5 ms on an M4 Pro (Metal) | Yes: 9.7× real time on an M4 Pro | Yes, from 5 s | Yes (one of 25 languages; not in Pokka Mini) | Apache-2.0, "to the extent of the rights held by the authors"; Vietnamese training audio includes a research-only dataset |
 | [Pocket TTS](https://github.com/kyutai-labs/pocket-tts) | 100M; English-only models down to 2M | Audio out, about 200 ms | Yes: about 6× real time on 2 cores of an M4 MacBook Air | Yes | Not listed (7 European languages) | Yes, with attribution (CC-BY-4.0), but some bundled voices are non-commercial; gated download, cloning only with consent |
 | [Phonon 31M](https://huggingface.co/gradium/phonon-31m-en) | 31M | Audio out; first audio in 5 ms on one core of an M5 MacBook Air, 68 ms on one core of a Raspberry Pi 5 | Yes: 26× and 2.3× real time on those same cores | Only through Gradium's hosted service; the model comes with preset voices | No (English); the 40M models cover 14 more languages, not Vietnamese | 31M: yes (Apache-2.0). All other sizes: no (CC-BY-NC) |
 | [NeuTTS Mini 1](https://huggingface.co/neuphonic/neutts-mini-1) | About 37M | Audio out; speech heard after 47 ms (median of 43 Android phones) | Yes: about 10× real time (median of the same phones) | Yes, 5–8 s recommended | Not listed (9 languages) | Free only below USD 1 million annual revenue; gated download |
@@ -558,8 +566,9 @@ Checked against each project's README, model card and licence on 2026-12-17 (ZON
 
 For a Vietnamese agent, start from what you need:
 
-- **Real time on a CPU, streaming, commercial use:** VieNeu-TTS v3 Turbo and ZeroTTS, both built for Vietnamese. VieNeu also clones voices; ZeroTTS has eight preset ones.
+- **Real time on a CPU, streaming, commercial use:** VieNeu-TTS v3 Turbo and ZeroTTS, both built for Vietnamese and both able to clone voices. ZeroTTS's card describes its preset voices as for evaluation and demos, so clone one you have the rights to.
 - **GPU, streaming, cloning, commercial use:** ZONOS3-Mini (also runs on a CPU, but measure its speed there first), VoxCPM2 and MOSS-TTS v1.5 (its 4B checkpoint), and Fish Audio Drama 3 under a revenue cap.
+- **Check the rights first:** Pokka streams, clones and runs on a CPU, but its Vietnamese training audio includes a research-only dataset.
 - **Fixed voices:** Supertonic 3, Magpie and Piper.
 - **Non-commercial:** OmniVoice, and most of the fine-tunes in [Vietnamese text-to-speech](#vietnamese-text-to-speech).
 
@@ -582,6 +591,7 @@ Listen to each one with your own sentences before you choose, including names, n
 | [Piper](https://github.com/OHF-Voice/piper1-gpl) | ![GitHub stars](https://badgen.net/github/stars/OHF-Voice/piper1-gpl) | GPL-3.0 | Fast local TTS used by Home Assistant; dozens of languages, runs on a Raspberry Pi. GPL-3.0 (the older MIT repo is archived). |
 | [RealtimeTTS](https://github.com/KoljaB/RealtimeTTS) | ![GitHub stars](https://badgen.net/github/stars/KoljaB/RealtimeTTS) | Apache-2.0 | Low-latency wrapper that streams text into many TTS engines. |
 | [Phonon](https://github.com/gradium-ai/xn-ptts) | ![GitHub stars](https://badgen.net/github/stars/gradium-ai/xn-ptts) | Apache-2.0 | Tiny streaming TTS from Gradium, built on Pocket TTS, with a Rust runtime for browsers, phones and a Raspberry Pi. Its WebSocket server speaks the hosted Gradium API's protocol, so the Pipecat and LiveKit plugins for Gradium work with it. Only the English 31M model is Apache-2.0; every other size, including the 40M models for 14 more languages (not Vietnamese), is CC-BY-NC. Cloning a voice goes through Gradium's hosted service. |
+| [Pokka](https://github.com/bgub/pokka) | ![GitHub stars](https://badgen.net/github/stars/bgub/pokka) | Apache-2.0 | Streaming TTS in 25 languages with voice cloning from 5 seconds, on CPU, Metal, WebGPU and in the browser. Vietnamese is only in the full 421M model, not in Mini or the browser build. Its training scripts take Vietnamese audio from PhoAudiobook, which is limited to research and education, so check the rights before commercial use in Vietnamese. |
 
 ### Expressive and voice-cloning models
 
@@ -693,6 +703,7 @@ Checked against each project's README, model card and licence on 2026-12-17. "No
 | [microWakeWord](https://github.com/OHF-Voice/micro-wake-word) | ![GitHub stars](https://badgen.net/github/stars/OHF-Voice/micro-wake-word) | Apache-2.0 | Wake-word training framework for microcontrollers; used by ESPHome voice devices. |
 | [ESP-SR](https://github.com/espressif/esp-sr) | ![GitHub stars](https://badgen.net/github/stars/espressif/esp-sr) | Other | Espressif's speech library: WakeNet wake words, MultiNet commands and an audio front end. Espressif's MIT-style licence covers use on Espressif chips only. |
 | [Porcupine](https://github.com/Picovoice/porcupine) | ![GitHub stars](https://badgen.net/github/stars/Picovoice/porcupine) | Commercial, free tier | Commercial on-device wake-word engine, free for personal use. |
+| [LiveKit WakeWord](https://github.com/livekit/livekit-wakeword) | ![GitHub stars](https://badgen.net/github/stars/livekit/livekit-wakeword) | Apache-2.0 | Trains a wake word from synthetic speech and runs it locally in Python, Swift, JavaScript, Rust or on an ESP32. Phrases can be in any language, including Vietnamese. Detection needs no account; training needs a LiveKit Cloud project for the speech and a CUDA GPU or an Apple silicon Mac. |
 
 <div align="right"><a href="#contents">↑ Back to contents</a></div>
 
@@ -825,9 +836,9 @@ This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng
 **Multilingual open models whose cards list Vietnamese.** Listing a language is not the same as handling it well, so test before you choose. Sizes, streaming and licences are compared in the tables for [STT](#choosing-an-open-stt-model), [TTS](#choosing-an-open-tts-model) and [speech-to-speech](#choosing-an-open-model).
 
 - **Speech-to-text, streaming:** [Nemotron 3.5 ASR Streaming](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), [Moonshine](https://github.com/moonshine-ai/moonshine) (Tiny Streaming), [Vosk](https://alphacephei.com/vosk/models) and [tinyasr](https://github.com/dkaraush/tinyasr) (GPL-3.0).
-- **Speech-to-text, offline or chunked:** [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [Whisper](https://github.com/openai/whisper) and a [Zipformer for sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20).
+- **Speech-to-text, offline or chunked:** [Qwen3-ASR](https://huggingface.co/Qwen/Qwen3-ASR-1.7B), [Fun-ASR MLT-Nano](https://huggingface.co/FunAudioLLM/Fun-ASR-MLT-Nano-2512), [VibeVoice-ASR](https://huggingface.co/microsoft/VibeVoice-ASR), [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0), [Whisper](https://github.com/openai/whisper) and a [Zipformer for sherpa-onnx](https://huggingface.co/csukuangfj/sherpa-onnx-zipformer-vi-2025-04-20).
 - **Turn detection:** [Smart Turn](https://github.com/pipecat-ai/smart-turn). The detectors from LiveKit and Fish Audio do not list Vietnamese.
-- **Text-to-speech with voice cloning:** [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini), [Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3) (free below a revenue cap) and [OmniVoice](https://github.com/k2-fsa/OmniVoice) (non-commercial).
+- **Text-to-speech with voice cloning:** [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2), [MOSS-TTS v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-v1.5), [ZONOS3-Mini](https://huggingface.co/Zyphra/ZONOS3-Mini), [Fish Audio Drama 3](https://huggingface.co/fishaudio/drama-3) (free below a revenue cap), [Pokka](https://github.com/bgub/pokka) (check the rights to its Vietnamese training audio) and [OmniVoice](https://github.com/k2-fsa/OmniVoice) (non-commercial).
 - **Text-to-speech with preset voices:** [Supertonic 3](https://huggingface.co/Supertone/supertonic-3), [Piper](https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN) (vi_VN voices) and [Magpie TTS Multilingual](https://huggingface.co/nvidia/magpie_tts_multilingual_357m) (five English speakers' voices; can be fine-tuned with NeMo).
 - **Speech into an LLM, text out:** [Ultravox](https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_1-8b).
 - **Speech-to-speech:** [Sophon-Realtime](https://github.com/adventists-ai/sophon-realtime) (full duplex). [Qwen3-Omni](https://github.com/QwenLM/Qwen3-Omni) understands Vietnamese but answers aloud only in 10 other languages.
@@ -850,6 +861,7 @@ This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng
 | [Sherpa Vietnamese ASR](https://github.com/welcomyou/sherpa-vietnamese-asr) | ![GitHub stars](https://badgen.net/github/stars/welcomyou/sherpa-vietnamese-asr) | MIT | Offline Vietnamese transcription and speaker diarization for Windows on CPU, as a desktop app or a local web service. The desktop app uses PyQt6, which is GPL-3.0 unless you buy a Qt licence. |
 | [Eliana-ASR 2.0 (vi)](https://huggingface.co/nhathoangdev/Eliana-ASR-2.0-vi) | Hugging Face | CC-BY-NC-SA-4.0 | 363M CTC model on the EmbeddingGemma 2 audio encoder, trained on about 11,400 hours; one set of weights transcribes whole files or streams in 0.48-second chunks, about 3× real time on a laptop CPU, through the `eliana-asr` Python package. Output is lower case without punctuation. From the author of vi-asr-bench. |
 | [VieGem-ASR](https://huggingface.co/5CD-AI/VieGem-ASR) | Hugging Face | CC-BY-NC-SA-4.0 | 359M streaming CTC model on the EmbeddingGemma 2 audio encoder, tuned for English terms mixed into Vietnamese, with an optional KenLM language model. Output is lower case without punctuation; use must also follow the Gemma terms. |
+| [Qwen3-ASR-Enhanced-0.6B](https://huggingface.co/hynt/Qwen3-ASR-Enhanced-0.6B) | Hugging Face | Apache-2.0 | Qwen3-ASR-0.6B fine-tuned on about 2,500 hours of Vietnamese. In the author's tests it makes fewer Vietnamese errors than the base model and rarely invents text on silence, noise or music. The card does not mention streaming or name the training data. |
 
 ### Vietnamese text-to-speech
 
@@ -861,7 +873,7 @@ This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng
 | [viXTTS](https://huggingface.co/capleaf/viXTTS) | Hugging Face | CPML | XTTS-v2 fine-tuned for Vietnamese. Inherits the non-commercial CPML licence. |
 | [IndexTTS-2 Vietnamese](https://huggingface.co/dinhthuan/index-tts-2-vietnamese) | Hugging Face | Apache-2.0 | IndexTTS-2 fine-tuned for Vietnamese. The card says Apache-2.0 but also that commercial use needs permission from the IndexTTS authors, whose base weights are under bilibili's own licence. |
 | [vietTTS](https://github.com/NTT123/vietTTS) | ![GitHub stars](https://badgen.net/github/stars/NTT123/vietTTS) | MIT | Early Vietnamese TTS (duration model + HiFi-GAN); useful as a reference. |
-| [ZeroTTS](https://github.com/zeroweight-ai/ZeroTTS) | ![GitHub stars](https://badgen.net/github/stars/zeroweight-ai/ZeroTTS) | MIT | Vietnamese TTS (202M parameters) with eight preset voices at 48 kHz; streams faster than real time on CPU through ONNX Runtime. The open release cannot clone a voice: the encoder is unpublished, so new voices are made on the maker's platform and imported. |
+| [ZeroTTS](https://github.com/zeroweight-ai/ZeroTTS) | ![GitHub stars](https://badgen.net/github/stars/zeroweight-ai/ZeroTTS) | MIT | Vietnamese TTS (202M parameters) at 48 kHz with eight preset voices; streams faster than real time on CPU through ONNX Runtime. Since v0.2.0 it also clones a voice from 3–30 seconds of clean speech, without a transcript. The card describes the preset voices as for evaluation and demos. |
 | [OmniVoice Vietnamese](https://huggingface.co/splendor1811/omnivoice-vietnamese) | Hugging Face | Apache-2.0 | OmniVoice fine-tuned on 1,000 hours of Vietnamese for voice cloning. It was trained on Dolly-Audio, whose licence is non-commercial, and the OmniVoice base weights are CC-BY-NC, so the card's Apache-2.0 does not clear commercial use. |
 | [Kokoro Vietnamese](https://github.com/iamdinhthuan/Kokoro-Vietnamese) | ![GitHub stars](https://badgen.net/github/stars/iamdinhthuan/Kokoro-Vietnamese) | Apache-2.0 | Kokoro fine-tuned for Vietnamese, with PyTorch and ONNX checkpoints and several voice packs. |
 | [ZipVoice Vietnamese](https://huggingface.co/hynt/ZipVoice-Vietnamese-2500h) | Hugging Face | CC-BY-NC-SA-4.0 | ZipVoice (123M, flow matching) fine-tuned on 2,500 hours of Vietnamese for zero-shot voice cloning. |
@@ -889,6 +901,8 @@ This section is also in the [Vietnamese guide](README.vi.md#giọng-nói-tiếng
 | [FLEURS](https://huggingface.co/datasets/google/fleurs) | Hugging Face | CC-BY-4.0 | Multilingual benchmark with a Vietnamese (vi_vn) split. |
 | [Vietnamese ASR leaderboard](https://huggingface.co/datasets/VietAudio-team/Vietnamese-asr-leaderboard) | Hugging Face | Apache-2.0 | Results of open and commercial ASR systems on Vietnamese test sets. |
 | [vi-asr-bench](https://github.com/nhathoang0110/vi-asr-bench) | ![GitHub stars](https://badgen.net/github/stars/nhathoang0110/vi-asr-bench) | Apache-2.0 | Reproducible Vietnamese ASR evaluation: 14 public test sets, one text normaliser, and the published transcripts of every open model and API it scores (31 so far). It checks that streaming models really stream and marks test sets a model was trained on. |
+| [ViMedCSS](https://huggingface.co/datasets/tensorxt/ViMedCSS) | Hugging Face | CC-BY-4.0 | About 33 hours of Vietnamese medical speech in which every utterance contains a foreign, mostly English, medical term. Includes a separate hard test split (LREC 2026). |
+| [GigaSpeech 2](https://huggingface.co/datasets/speechcolab/gigaspeech2) | Hugging Face | Other | About 6,000 hours of automatically transcribed Vietnamese for ASR, plus 21 hours transcribed by people for evaluation; also Thai and Indonesian. Tagged Apache-2.0, but the access terms allow only non-commercial research and education. |
 
 ### Vietnamese tools
 
