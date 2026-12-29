@@ -509,6 +509,7 @@ Accuracy differs widely between these, so measure on your own calls.
 | [SimulStreaming](https://github.com/ufal/SimulStreaming) | ![GitHub stars](https://badgen.net/github/stars/ufal/SimulStreaming) | MIT | Streaming Whisper for transcription and translation, from the authors of whisper_streaming, which it replaces. Runs about five times faster than its predecessor, according to the project. |
 | [RealtimeSTT](https://github.com/KoljaB/RealtimeSTT) | ![GitHub stars](https://badgen.net/github/stars/KoljaB/RealtimeSTT) | Apache-2.0 | Low-latency STT library with VAD and wake word built in. |
 | [Speaches](https://github.com/speaches-ai/speaches) | ![GitHub stars](https://badgen.net/github/stars/speaches-ai/speaches) | MIT | OpenAI-API-compatible server for faster-whisper, Kokoro and Piper, including a realtime endpoint. |
+| [vwedjat](https://github.com/dotieuthien/vwedjat) | ![GitHub stars](https://badgen.net/github/stars/dotieuthien/vwedjat) | MIT | C++ speech server on ggml for CPU, CUDA and Metal that batches many live streams on one GPU. Serves Nemotron 3.5 ASR Streaming over a WebSocket and an offline English Zipformer. Early: one utterance per connection, 16 kHz input only, and the language cannot be set yet. |
 
 ### On-device runtimes
 
