@@ -240,6 +240,7 @@ Open-source code for building the agent itself: the loop that moves audio throug
 | [SLNG Unmute](https://github.com/slng-ai/unmute) | ![GitHub stars](https://badgen.net/github/stars/slng-ai/unmute) | MIT | Describe a voice agent once in YAML and compile it to Pipecat or LiveKit code you own. |
 | [LLMRTC](https://github.com/llmrtc/llmrtc) | ![GitHub stars](https://badgen.net/github/stars/llmrtc/llmrtc) | Apache-2.0 | TypeScript SDK for realtime voice and vision agents over WebRTC, with server-side VAD and barge-in. |
 | [jargo](https://github.com/gojargo/jargo) | ![GitHub stars](https://badgen.net/github/stars/gojargo/jargo) | BSD-2-Clause | Port of Pipecat to Go for running many sessions from one binary. Streaming STT → LLM → TTS or speech-to-speech, over WebRTC, LiveKit or phone providers such as Twilio and Telnyx. |
+| [ShipVoice](https://github.com/shipvoicekit/shipvoice) | ![GitHub stars](https://badgen.net/github/stars/shipvoicekit/shipvoice) | MIT | Python add-ons for LiveKit Agents: calendar booking, memory for each caller, answers from your own documents, CRM updates and a call queue. Each part installs on its own. |
 
 ### Self-hosted platforms
 
